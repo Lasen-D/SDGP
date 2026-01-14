@@ -1,0 +1,280 @@
+:root {
+    --accent: #27ae60;
+    --accent-dark: #1f8b4b;
+    --text-main: #222;
+    --text-muted: #666;
+    --border-soft: #d1c7ae;
+    --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* Make the page & React root fill the viewport */
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* No grey background */
+body {
+    font-family: var(--font-main);
+    background: #fff9eb; /* matches the right panel */
+}
+
+.report-root {
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Main two-column layout takes the whole screen, no border, no shadow */
+.report-card {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Left illustration */
+.report-illustration {
+    .report-illustration {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+    }
+}
+
+.report-illustration img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* fills space, cropping if needed */
+}
+
+
+/* Right form side */
+.report-form {
+    padding: 32px 40px;
+    background: #fff9eb;
+    display: flex;
+    flex-direction: column;
+}
+
+.report-hero h1 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1b6f3b;
+}
+
+.report-hero p {
+    margin: 0 0 20px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.report-section-title {
+    font-size: 18px;
+    margin: 0 0 16px;
+    color: #1d8a4d;
+}
+
+.report-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Fields */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+}
+
+.field-control {
+    position: relative;
+}
+
+.field-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+
+}
+
+.field-grow {
+    flex: 1;
+
+}
+
+.field-control input,
+.field-control select,
+.field-control textarea {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    padding: 10px 1px;
+    font-size: 13px;
+    outline: none;
+    background: #fffdf6;
+    color: var(--text-main);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-control textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.field-control input::placeholder,
+.field-control textarea::placeholder {
+    color: #a39a86;
+}
+
+.field-control input:focus,
+.field-control select:focus,
+.field-control textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.15);
+}
+
+/* Select arrow */
+.field-control select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 28px;
+}
+
+.field-chevron {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    pointer-events: none;
+    color: #888;
+}
+
+/* Icon buttons on location row */
+.icon-button {
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+    background: #fffdf6;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease;
+}
+
+.icon-button:hover {
+    background: #fff3cf;
+    border-color: #c9b68e;
+
+
+}
+
+.icon-button:active,
+.icon-button:focus {
+    transform: scale(0.96);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.15);
+}
+
+/* Upload area */
+.upload-area {
+    border-radius: 6px;
+    border: 1px dashed var(--border-soft);
+    background: #fffdf6;
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.upload-area p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: #fff7de;
+}
+
+.upload-files {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #444;
+}
+
+.upload-area input[type="file"] {
+    display: none;
+}
+
+/* Submit */
+.submit-row {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.submit-button {
+    min-width: 140px;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(90deg, #27ae60, #8cd63f);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.submit-button:hover {
+    filter: brightness(1.03);
+}
+
+.submit-button:active {
+    transform: translateY(1px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .report-card {
+        grid-template-columns: 1fr;
+    }
+
+    .report-illustration {
+        display: none;
+    }
+
+    .report-form {
+        padding: 24px 20px 28px;
+    }
+}
